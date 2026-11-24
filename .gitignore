@@ -1,15 +1,12 @@
-# Ignore compiled binaries
-*.o
-*.out
-*.exe
-Turtle-OS
-*.so
+# What Vulpen's ide keeps beside a view: a look at the view, not the view, as the panels'
+# layout and the GPU a launch prefers; but where the graph's boxes are, graph.ini, is kept.
+**/.vulpen/*
+!**/.vulpen/graph.ini
 
-# Ignore build directories
-build/
+# The pictures are each person's own: data/'s own .gitignore keeps them out of git.
 
-# Ignore data contents
-data/*
-!data/.gitkeep
-
+# The lead's own notes.
 instructions.txt
+
+# Session handoffs and decisions, as in Vulpen: each session's own, never committed.
+/docs/logs/

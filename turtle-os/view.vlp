@@ -1,0 +1,44 @@
+# Turtle-OS on Vulpen: a slideshow for children to learn by, its pictures sorted by topic
+# into folders, as data/biology/animals/mammals/fox/images/. slides finds every picture
+# in a folder named images/ under its folder, shuffles them and shows one; screen draws
+# it over the window, zoomed out from close up each time another comes; controls turns
+# them on the right and left keys. Run ./run.sh at the repository's top, beside a Vulpen
+# checkout. In a run of its own, escape quits and f11 fills the screen. `slides next` and
+# `slides previous` turn them from a terminal or a script, as the keys do.
+
+[manifest]
+version = 1
+
+# The pictures: every PNG, JPEG, BMP, TGA or GIF in a folder named images/ under folder,
+# at any depth. folder is absolute, as /home/you/Pictures/turtle, or counts from this
+# file's folder: ../data is the repository's data/, which git ignores, and ../../data a
+# data/ beside the repository. seed = random shuffles them anew each run, as Turtle-OS
+# did, and the log names the seed; a whole number shuffles them alike every run.
+[node "slides"]
+param = folder=../data
+param = seed=random
+image = picture=R8G8B8A8_SRGB
+
+# Right and left turn the pictures. fullscreen = yes starts a run of its own filling the
+# screen with the pointer hidden, as Turtle-OS ran; f11 turns that on and off. Off at
+# first, as filling the screen once took a laptop's whole desktop down (todo.md).
+[node "controls"]
+param = fullscreen=no
+
+# The picture over the window, stretched to it as Turtle-OS drew it: a quad's six
+# vertices. Each picture starts zoom_from times the window's size and shrinks toward
+# zoom_to, half the way left every zoom_half_life seconds, as Turtle-OS eased it at 60
+# frames a second: from 7.5 to 1.05, its edges just past the window's.
+[node "screen"]
+vertex_count = 6
+param        = zoom_from=7.5
+param        = zoom_to=1.05
+param        = zoom_half_life=0.57
+
+[connection "picture"]
+from = slides.picture
+to   = screen.picture
+
+[connection "shown"]
+from = slides.shown
+to   = screen.shown
