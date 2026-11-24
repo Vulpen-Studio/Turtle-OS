@@ -126,12 +126,19 @@ class Slides final : public VP::Operator {
 
   void cook(VP::Cook &frame) override {
     if (!_listed)
-      list(frame);
-    else if (std::exchange(_turned, false))
+      list(frame.files());
+    if (std::exchange(_unsaid, false))
+      say(frame);
+    if (std::exchange(_turned, false) && !_pictures.empty())
       show(frame);
   }
 
+  // A line setting the folder or the seed and one turning may come in the same frame,
+  // as a script's or a replay's do, so a turn lists the pictures first when no cook has
+  // since, and turns as it would have after one (V08).
   void command(VP::Call &call) override {
+    if (!_listed)
+      list(call.files());
     const std::size_t count = _pictures.size();
     if (count == 0)
       throw std::runtime_error(
@@ -141,28 +148,31 @@ class Slides final : public VP::Operator {
     call.reply(std::format("shows {} of {}: {}", _at + 1, count, _pictures[_at]));
   }
 
-  void list(VP::Cook &frame) {
+  // The first of them shows at the next cook, which says what it found.
+  void list(VP::FilePort &files) {
     _listed = true;
-    _turned = false;
+    _unsaid = true;
+    _turned = true;
     _at = 0;
     _pictures.clear();
-    find(frame.files(), _folder, 0, _pictures);
+    find(files, _folder, 0, _pictures);
     shuffle(_pictures, _seed);
-    if (_pictures.empty()) {
+  }
+
+  void say(VP::Cook &frame) const {
+    if (_pictures.empty())
       frame.log(VP::Level::warn,
                 std::format("no pictures in {}: they go in folders named {}/ in it; "
                             "its folder param names another",
                             _folder.string(),
                             images_folder));
-      return;
-    }
-    frame.log(VP::Level::info,
-              std::format("{} picture{} in {}, shuffled by seed {}",
-                          _pictures.size(),
-                          _pictures.size() == 1 ? "" : "s",
-                          _folder.string(),
-                          _seed));
-    show(frame);
+    else
+      frame.log(VP::Level::info,
+                std::format("{} picture{} in {}, shuffled by seed {}",
+                            _pictures.size(),
+                            _pictures.size() == 1 ? "" : "s",
+                            _folder.string(),
+                            _seed));
   }
 
   // A file it cannot read or decode is named in the log, and the picture keeps what it
@@ -188,7 +198,8 @@ class Slides final : public VP::Operator {
   std::vector<std::string> _pictures; // absolute, in the order shown
   std::size_t _at = 0;                // the one shown
   bool _listed = false;               // since the folder or the seed last changed
-  bool _turned = false;               // by a command since the last cook
+  bool _unsaid = false;               // listed, and the log not yet told what it found
+  bool _turned = false;               // listed or turned since the last cook
 };
 
 } // namespace
