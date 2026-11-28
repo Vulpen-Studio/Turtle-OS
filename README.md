@@ -17,7 +17,7 @@ Turtle-OS is a [Vulpen](https://github.com/Vulpen-Studio/Vulpen-GPU) project. Vu
 
 ## Run
 
-1. Install what Vulpen needs, as [its prerequisites](https://github.com/Vulpen-Studio/Vulpen-GPU#prerequisites) list: above all a GPU and driver with Vulkan 1.2, descriptor indexing and buffer device address.
+1. Install what Vulpen needs, as [its prerequisites](https://github.com/Vulpen-Studio/Vulpen-GPU#prerequisites) list: above all a GPU and driver with Vulkan 1.1 or newer, descriptor indexing and buffer device address.
 2. Clone Turtle-OS, and Vulpen-GPU beside it on Vulpen's `dev` branch, which Turtle-OS is built and checked on:
 
        git clone https://github.com/Vulpen-Studio/Turtle-OS.git
@@ -127,7 +127,7 @@ The model, the view and the controller are separate nodes ([T02](docs/architectu
 
 Turtle-OS was an OpenGL ES 2.0 program of its own, with C++17, GLFW and a Makefile, last at commit `dc22ee7` in this repository's history (`git checkout dc22ee7` shows it). The repository has one branch, `main`, which holds Turtle-OS on Vulpen. On Vulpen it does the same as before, with these differences:
 
-- **It needs Vulkan.** Vulpen needs a GPU and driver with Vulkan 1.2, descriptor indexing and buffer device address. The Pinebook Pro the OpenGL ES version ran on has no Vulkan driver for its Mali-T860, so Turtle-OS no longer runs there.
+- **It needs Vulkan.** Vulpen needs a GPU and driver with Vulkan 1.1 or newer, descriptor indexing and buffer device address. The Pinebook Pro the OpenGL ES version ran on has no Vulkan driver for its Mali-T860, so Turtle-OS no longer runs there.
 - **It opens in a window.** F11, or `fullscreen=yes`, fills the screen, as the OpenGL ES version always did.
 - **Where it looks.** The OpenGL ES version looked in `data/` under the folder it was started from. This one counts a relative folder from `view.vlp`'s folder, so it finds the same pictures wherever it is started from, and `folder` points anywhere.
 - **What it shows.** PNG, JPEG, BMP, TGA and GIF: what it decodes. The OpenGL ES version also listed WebP files, which it never decoded, and showed 1000 pictures at most; this one shows them all.

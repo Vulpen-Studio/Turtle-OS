@@ -34,7 +34,7 @@ What Turtle-OS lacks, for a session told "continue Turtle-OS". Read the [README]
 | Pictures added while it runs | the pictures are listed at the start, and when `folder` or `seed` changes | a `slides find` command; meanwhile `folder` set again lists them anew |
 | Filling the screen on the lead's laptop | the default is a window: on 11-24, `window fullscreen on` with vulpen on the laptop's NVIDIA GPU took the whole desktop down, as Generations' todo tells, since the compositor runs on the AMD iGPU | try Vulpen's `gpu toggle` and a restart, so vulpen runs on the GPU the desktop does, or `window vsync on`, before `fullscreen=yes` there |
 | Smoother pictures larger than the window | a picture is uploaded at one mip level, so one much larger than the window shows its pixels' steps as it shrinks | upload every mip level and sample between them in `Screen.frag`, as Vulpen's picture part does with `mip_levels` |
-| The Pinebook Pro | Vulpen needs Vulkan 1.2 with descriptor indexing and buffer device address, which the Pinebook Pro's Mali-T860 has no driver for | a fallback tier in Vulpen (C10); until then the OpenGL ES version, at `dc22ee7` |
+| The Pinebook Pro | Vulpen needs Vulkan 1.1 or newer with descriptor indexing and buffer device address, which the Pinebook Pro's Mali-T860 has no driver for | a fallback tier in Vulpen (C10); until then the OpenGL ES version, at `dc22ee7` |
 
 ## Left on the old branches
 
