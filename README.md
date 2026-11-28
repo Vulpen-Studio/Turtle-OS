@@ -1,6 +1,6 @@
 # Turtle-OS
 
-A slideshow for children to learn by. You sort pictures by topic into folders, and Turtle-OS shows them one at a time, each zooming out from close up, in a new order each time it starts. The right and left arrow keys turn to the next and the previous picture.
+A slideshow for children to learn by. You sort pictures by topic into folders, and Turtle-OS shows them one at a time, each zooming out from close up, with its topic's name written underneath for the child to learn the word, in a new order each time it starts. The right and left arrow keys turn to the next and the previous picture.
 
 Turtle-OS is a [Vulpen](https://github.com/Vulpen-Studio/Vulpen-GPU) project. Vulpen stays a repository of its own, and nothing of Turtle-OS goes into it.
 
@@ -99,9 +99,14 @@ The other params in `view.vlp`, each changed the same way:
 
 | Node | Param | What it does |
 |---|---|---|
+| `slides` | `language` | the language of the name written under each picture, by its code in the topics' `name.txt`: `EN`, the default, or `NL` (every Dutch name but pinguïn). `SK` and `PT` names show once Vulpen's font draws their letters ([request](docs/vulpen-gpu-pull-request/20261128-accented-letters.md)); until then a name it cannot draw shows no band, and the log names it |
 | `slides` | `seed` | `random` shuffles the pictures anew each run, and the log names the seed it drew; a whole number, as `seed=7`, shows them in the same order every run |
 | `controls` | `fullscreen` | `yes` starts filling the screen with the pointer hidden, as the OpenGL ES Turtle-OS always started; `no`, the default, starts in a window ([why](todo.md#what-turtle-os-lacks)) |
 | `screen` | `zoom_from`, `zoom_to`, `zoom_half_life` | each picture starts `zoom_from` times the window's size (7.5), and shrinks toward `zoom_to` (1.05, its edges just past the window's), half the way left every `zoom_half_life` seconds (0.57) |
+| `caption` | `text_height` | the name's letters' height, line and all, as a share of the window's height (0.1) |
+| `font` | `face`, `height` | the typeface, [Andika](https://software.sil.org/andika/), made for children learning to read, and the pixels its letters are drawn at before they are scaled to the window (160) |
+
+The band's and the letters' colors are `panel` and `text` in [`turtle-os/palette/theme.ini`](turtle-os/palette/theme.ini): red, green and blue, and for the band an alpha, which makes it see-through.
 
 ## How it is built
 
@@ -109,9 +114,12 @@ The model, the view and the controller are separate nodes ([T02](docs/architectu
 
 | Part | Node | What it reads and changes |
 |---|---|---|
-| Model | `slides` | lists the pictures in the `images/` folders under its `folder`, shuffles them by its `seed`, keeps which one is shown and decodes it into its `picture`; changes only by its params and its commands, `slides next` and `slides previous` |
+| Model | `slides` | lists the pictures in the `images/` folders under its `folder`, shuffles them by its `seed`, keeps which one is shown and decodes it into its `picture`, and reads each topic's name in its `language` from the topic's `name.txt`; changes only by its params and its commands, `slides next` and `slides previous` |
 | View | `screen` | draws the picture `slides` shows over the window, zoomed from when `slides` showed it, which [`contracts/Shown.h`](turtle-os/contracts/Shown.h) hands it |
+| View | `caption` | writes the name `slides` shows, centered on a see-through band across the window's bottom, for the `rects` and `glyphs` parts to draw |
 | Controller | `controls` | reads the keys, and sends the lines a person could type: `slides next`, `slides previous`, `quit`, `window fullscreen on` |
+
+`font`, `palette`, `rects` and `glyphs` are Vulpen's library parts, dropped in by `recipe drop`: copies of their own, which Turtle-OS may change ([V03](docs/architecture/principles.md#core)). `font` bakes Andika, under the SIL Open Font License ([`Andika-OFL.txt`](turtle-os/font/Andika-OFL.txt)), where Vulpen's bakes Roboto Mono, and `palette`'s theme makes the band see-through.
 
 `turtle-os/shared/Picture.h` is a copy of Vulpen's own, which decodes a picture with stb_image, and keeps Vulpen's license, the Mozilla Public License 2.0.
 
@@ -125,3 +133,4 @@ Turtle-OS was an OpenGL ES 2.0 program of its own, with C++17, GLFW and a Makefi
 - **What it shows.** PNG, JPEG, BMP, TGA and GIF: what it decodes. The OpenGL ES version also listed WebP files, which it never decoded, and showed 1000 pictures at most; this one shows them all.
 - **The zoom** eases by the second, where the OpenGL ES version eased by the frame, so it looks the same on a fast screen and a slow one; its numbers are the OpenGL ES version's at 60 frames a second.
 - **Escape** quits a run of its own; inside the ide, it is the ide's.
+- **The name under the picture.** Each topic's `name.txt` is written under its pictures, in the language `language` names. The OpenGL ES version never showed it.

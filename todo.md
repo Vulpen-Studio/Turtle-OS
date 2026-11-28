@@ -28,7 +28,7 @@ What Turtle-OS lacks, for a session told "continue Turtle-OS". Read the [README]
 
 | What | Why it is missing | What it would take |
 |---|---|---|
-| A topic's name over its pictures, in a language picked | each topic's `name.txt` holds its name, a line per language (`EN<tab>fox`, `NL<tab>vos`), which nothing reads yet; the OpenGL ES version never showed it either, though the `copilot/add-text-rendering-canvas` branch began to draw text | `slides` reads the `name.txt` beside the picture's `images/` folder, by a `language` param; Vulpen's font, glyphs, palette and rects parts dropped in (`recipe drop font`, and so on), as Generations draws its panel's text |
+| Names in Slovak and Portuguese, and Dutch pinguïn | Vulpen's font draws printable ASCII only, so a name with á, č or ã shows no caption, and the log names it | Vulpen's [accented letters](docs/vulpen-gpu-pull-request/20261128-accented-letters.md) landing, then `recipe sync` of `font` and `glyphs`, keeping Andika |
 | A picture in its own shape | `screen` stretches every picture to the window, as the OpenGL ES version did, so one of another shape shows squeezed | a `fit` param on `screen`: `stretch`, or `cover`, the picture at its own shape, cropped to fill the window |
 | Turning by itself | a slideshow to watch without the keys | a `seconds_per_picture` param on `controls`, 0 for never, that sends `slides next` |
 | Pictures added while it runs | the pictures are listed at the start, and when `folder` or `seed` changes | a `slides find` command; meanwhile `folder` set again lists them anew |

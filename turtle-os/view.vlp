@@ -38,6 +38,36 @@ param        = zoom_from=7.5
 param        = zoom_to=1.05
 param        = zoom_half_life=0.57
 
+# The name under the picture: caption writes the topic's name slides shows, centered on a
+# band across the window's bottom, for rects and glyphs to draw. text_height: the letters'
+# line, as a share of the window's height.
+[node "caption"]
+param = text_height=0.1
+
+# The caption's letters, its colors and its band: Vulpen's font, palette, rects and glyphs
+# parts, dropped in, rects and glyphs last so they draw over the picture. face: Andika, a
+# font made for children learning to read (SIL Open Font License, font/Andika-OFL.txt),
+# its letters drawn height pixels tall and scaled to the window. palette/theme.ini makes
+# the band, panel, half see-through and the letters, text, white.
+[node "font"]
+recipe = font@aa93e5e0
+param  = face=Andika-Regular.ttf
+param  = height=160
+image  = atlas=R8_UNORM
+
+[node "palette"]
+recipe = palette@c68e5fc8
+
+[node "rects"]
+recipe         = rects@27b82cf5
+vertex_count   = 6
+instance_count = rects
+
+[node "glyphs"]
+recipe         = glyphs@9636d246
+vertex_count   = 6
+instance_count = characters
+
 [connection "picture"]
 from = slides.picture
 to   = screen.picture
@@ -45,3 +75,33 @@ to   = screen.picture
 [connection "shown"]
 from = slides.shown
 to   = screen.shown
+to   = caption.shown
+
+[connection "metrics"]
+from = font.metrics
+to   = caption.font
+
+[connection "font"]
+from = font.font
+to   = glyphs.font
+
+[connection "atlas"]
+from = font.atlas
+to   = glyphs.atlas
+
+[connection "palette"]
+from = palette.palette
+to   = rects.palette
+to   = glyphs.palette
+
+[connection "band"]
+from = caption.rects
+to   = rects.rects
+
+[connection "labels"]
+from = caption.labels
+to   = glyphs.labels
+
+[connection "characters"]
+from = caption.characters
+to   = glyphs.characters

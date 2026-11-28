@@ -28,7 +28,7 @@ The repository holds 59 animal topics, each with its `name.txt`. Four of them co
        EN	zebra
        NL	zebra
 
-Turtle-OS lists the pictures when it starts, so it shows new ones from its next start. It does not show the name yet.
+Turtle-OS lists the pictures when it starts, so it shows new ones from its next start. It writes the topic's name under each of its pictures, in the language its `language` param names.
 
 Git keeps your own pictures out of the repository. It tracks only the `name.txt` files and the example pictures, whose names start with `example-`.
 
