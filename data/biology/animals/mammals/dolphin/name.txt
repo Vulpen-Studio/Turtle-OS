@@ -1,4 +1,4 @@
 EN	dolphin
 NL	dolfijn
-SK	veľryba
-PT	baleia
+SK	delfín
+PT	golfinho

@@ -1,4 +1,4 @@
 EN	red panda
 NL	rode panda
-SK	červená panda
-PT	panda vermelho
+SK	panda červená
+PT	panda-vermelho

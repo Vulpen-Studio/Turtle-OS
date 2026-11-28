@@ -1,4 +1,4 @@
 EN	coal tit
-NL	koolmees
-SK	sýkorka uhoľná
-PT	chapim-real
+NL	zwarte mees
+SK	sýkorka uhliarka
+PT	chapim-carvoeiro

@@ -1,4 +1,4 @@
 EN	hawk
 NL	havik
 SK	jastrab
-PT	falcão
+PT	gavião

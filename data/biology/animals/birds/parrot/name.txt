@@ -1,4 +1,4 @@
 EN	parrot
-NL	papagaai
+NL	papegaai
 SK	papagáj
 PT	papagaio

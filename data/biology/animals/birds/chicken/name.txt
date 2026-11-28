@@ -1,4 +1,4 @@
 EN	chicken
 NL	kip
-SK	kurča
+SK	sliepka
 PT	galinha

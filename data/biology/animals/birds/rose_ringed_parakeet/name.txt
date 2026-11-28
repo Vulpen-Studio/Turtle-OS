@@ -1,4 +1,4 @@
 EN	rose-ringed parakeet
-NL	rozenringparkiet
-SK	ružový krúžkovaný parkiet
-PT	parkiet com anéis de rosas
+NL	halsbandparkiet
+SK	alexander malý
+PT	periquito-de-colar

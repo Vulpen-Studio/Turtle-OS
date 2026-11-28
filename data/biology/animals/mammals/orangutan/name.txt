@@ -1,4 +1,4 @@
 EN	orangutan
-NL	orangoetan
+NL	orang-oetan
 SK	orangutan
 PT	orangotango

@@ -1,4 +1,4 @@
 EN	vulture
 NL	gier
-SK	otočiť
+SK	sup
 PT	abutre

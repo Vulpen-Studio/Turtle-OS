@@ -1,4 +1,4 @@
 EN	rabbit
 NL	konijn
-SK	zajac
+SK	králik
 PT	coelho
