@@ -1,4 +1,4 @@
-EN praying mantis
-NL bidsprinkhaan
-SK modlivka
-PT louva-a-deus
+EN	praying mantis
+NL	bidsprinkhaan
+SK	modlivka
+PT	louva-a-deus

@@ -1,4 +1,4 @@
-EN	jelly fish
+EN	jellyfish
 NL	kwal
 SK	medúza
 PT	medusa

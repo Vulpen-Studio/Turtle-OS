@@ -1,4 +1,4 @@
-EN spider
-NL spin
-SK pavúk
-PT aranha
+EN	spider
+NL	spin
+SK	pavúk
+PT	aranha

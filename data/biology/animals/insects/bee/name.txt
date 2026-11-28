@@ -1,4 +1,4 @@
-EN bee
-NL bij
-SK včela
-PT abelha
+EN	bee
+NL	bij
+SK	včela
+PT	abelha

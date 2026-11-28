@@ -1,4 +1,4 @@
-EN ant
-NL mier
-SK mravec
-PT formiga
+EN	ant
+NL	mier
+SK	mravec
+PT	formiga

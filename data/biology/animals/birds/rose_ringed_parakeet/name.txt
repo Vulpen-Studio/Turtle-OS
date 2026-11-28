@@ -1,4 +1,4 @@
-EN	rose ringed parkiet
+EN	rose-ringed parakeet
 NL	rozenringparkiet
 SK	ružový krúžkovaný parkiet
 PT	parkiet com anéis de rosas

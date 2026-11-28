@@ -1,4 +1,4 @@
-EN snail
-NL slak
-SK slimák
-PT lesma
+EN	snail
+NL	slak
+SK	slimák
+PT	lesma

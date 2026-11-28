@@ -6,7 +6,7 @@ Turtle-OS shows every picture in a folder named `images/`, at any depth inside t
     └── biology/
         └── animals/
             ├── birds/          blue_tit, chicken, duck, ...
-            ├── fish/           jelly_fish, octopus
+            ├── fish/           jellyfish, octopus
             ├── insects/        ant, bee, ...
             ├── mammals/
             │   ├── fox/
