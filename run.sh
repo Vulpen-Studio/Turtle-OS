@@ -14,7 +14,7 @@ if [[ ! -x $vulpen/run.sh ]]; then
 Turtle-OS needs Vulpen-GPU, and there is none at $looked. Clone it beside
 this repository, on its dev branch:
 
-  git clone -b dev https://github.com/CorrelateVisuals/Vulpen-GPU.git "${here%/*}/Vulpen-GPU"
+  git clone -b dev https://github.com/Vulpen-Studio/Vulpen-GPU.git "${here%/*}/Vulpen-GPU"
 
 or set VULPEN to where it is: VULPEN=~/src/Vulpen-GPU ./run.sh
 EOF

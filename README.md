@@ -2,10 +2,10 @@
 
 A slideshow for children to learn by. You sort pictures by topic into folders, and Turtle-OS shows them one at a time, each zooming out from close up, in a new order each time it starts. The right and left arrow keys turn to the next and the previous picture.
 
-Turtle-OS is a [Vulpen](https://github.com/CorrelateVisuals/Vulpen-GPU) project. Vulpen stays a repository of its own, and nothing of Turtle-OS goes into it.
+Turtle-OS is a [Vulpen](https://github.com/Vulpen-Studio/Vulpen-GPU) project. Vulpen stays a repository of its own, and nothing of Turtle-OS goes into it.
 
 > [!IMPORTANT]
-> **Turtle-OS runs by itself, in a window of its own, but it needs Vulpen-GPU.** Vulpen builds and runs it, so `./run.sh` needs a checkout of [Vulpen-GPU](https://github.com/CorrelateVisuals/Vulpen-GPU) beside this repository, as `../Vulpen-GPU`. Without one, it stops and says how to clone it.
+> **Turtle-OS runs by itself, in a window of its own, but it needs Vulpen-GPU.** Vulpen builds and runs it, so `./run.sh` needs a checkout of [Vulpen-GPU](https://github.com/Vulpen-Studio/Vulpen-GPU) beside this repository, as `../Vulpen-GPU`. Without one, it stops and says how to clone it.
 
 | Path | Holds |
 |---|---|
@@ -17,11 +17,11 @@ Turtle-OS is a [Vulpen](https://github.com/CorrelateVisuals/Vulpen-GPU) project.
 
 ## Run
 
-1. Install what Vulpen needs, as [its prerequisites](https://github.com/CorrelateVisuals/Vulpen-GPU#prerequisites) list: above all a GPU and driver with Vulkan 1.2, descriptor indexing and buffer device address.
+1. Install what Vulpen needs, as [its prerequisites](https://github.com/Vulpen-Studio/Vulpen-GPU#prerequisites) list: above all a GPU and driver with Vulkan 1.2, descriptor indexing and buffer device address.
 2. Clone Vulpen-GPU beside Turtle-OS, on its `dev` branch, which Turtle-OS is built and checked on:
 
        cd ..    # the folder that holds Turtle-OS
-       git clone -b dev https://github.com/CorrelateVisuals/Vulpen-GPU.git
+       git clone -b dev https://github.com/Vulpen-Studio/Vulpen-GPU.git
 
    so the two sit side by side:
 

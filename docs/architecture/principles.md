@@ -1,10 +1,10 @@
 # Principles
 
-Principles are must-haves that leave room for interpretation; they may pull against each other. A design is made against the principles first, then checked against [Vulpen's requirements](https://github.com/CorrelateVisuals/Vulpen-GPU/blob/dev/docs/architecture/requirements.md) for an app built with it, as Turtle-OS has none of its own. Code carried over from the OpenGL ES Turtle-OS is held to the same principles as new code.
+Principles are must-haves that leave room for interpretation; they may pull against each other. A design is made against the principles first, then checked against [Vulpen's requirements](https://github.com/Vulpen-Studio/Vulpen-GPU/blob/dev/docs/architecture/requirements.md) for an app built with it, as Turtle-OS has none of its own. Code carried over from the OpenGL ES Turtle-OS is held to the same principles as new code.
 
 **Numbering is priority: on conflict the lower ID wins.** Across sections, the section higher on this page wins.
 
-**Only the Slideshow section is Turtle-OS' own.** Its IDs all start with `T`. Every other section is copied from Generations' principles, which copy Planet-Plan-It's, which copy [Vulpen's](https://github.com/CorrelateVisuals/Vulpen-GPU/blob/dev/docs/architecture/principles.md) (as at `8611106`): the entries that hold for an app built with Vulpen. They keep Vulpen's IDs, so an ID means the same in each repository; a gap in the numbering is an entry that binds only Vulpen's engine. Vulpen's build checks that a comment in the code cites only Vulpen's IDs, so the code names a `T` principle in words, never by its ID.
+**Only the Slideshow section is Turtle-OS' own.** Its IDs all start with `T`. Every other section is copied from Generations' principles, which copy Planet-Plan-It's, which copy [Vulpen's](https://github.com/Vulpen-Studio/Vulpen-GPU/blob/dev/docs/architecture/principles.md) (as at `8611106`): the entries that hold for an app built with Vulpen. They keep Vulpen's IDs, so an ID means the same in each repository; a gap in the numbering is an entry that binds only Vulpen's engine. Vulpen's build checks that a comment in the code cites only Vulpen's IDs, so the code names a `T` principle in words, never by its ID.
 
 ## Slideshow
 
