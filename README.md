@@ -10,7 +10,7 @@ Turtle-OS is a [Vulpen](https://github.com/Vulpen-Studio/Vulpen-GPU) project. Vu
 | Path | Holds |
 |---|---|
 | `turtle-os/` | the slideshow: a Vulpen view (`view.vlp`) and a folder for each of its nodes |
-| `data/` | where it looks for pictures unless told otherwise; git keeps what you put there out of the repository |
+| [`data/`](data/README.md) | the pictures, sorted by topic: 59 animals, eight example pictures, and how to add your own |
 | `run.sh` | builds Vulpen and Turtle-OS, then runs Turtle-OS |
 | [`todo.md`](todo.md) | what it lacks, and what could come next |
 | [`docs/architecture/`](docs/architecture/principles.md) | the principles it is built by |
@@ -18,9 +18,9 @@ Turtle-OS is a [Vulpen](https://github.com/Vulpen-Studio/Vulpen-GPU) project. Vu
 ## Run
 
 1. Install what Vulpen needs, as [its prerequisites](https://github.com/Vulpen-Studio/Vulpen-GPU#prerequisites) list: above all a GPU and driver with Vulkan 1.2, descriptor indexing and buffer device address.
-2. Clone Vulpen-GPU beside Turtle-OS, on its `dev` branch, which Turtle-OS is built and checked on:
+2. Clone Turtle-OS, and Vulpen-GPU beside it on Vulpen's `dev` branch, which Turtle-OS is built and checked on:
 
-       cd ..    # the folder that holds Turtle-OS
+       git clone https://github.com/Vulpen-Studio/Turtle-OS.git
        git clone -b dev https://github.com/Vulpen-Studio/Vulpen-GPU.git
 
    so the two sit side by side:
@@ -28,7 +28,7 @@ Turtle-OS is a [Vulpen](https://github.com/Vulpen-Studio/Vulpen-GPU) project. Vu
        ├── Turtle-OS/
        └── Vulpen-GPU/
 
-3. Run it from Turtle-OS' folder:
+3. Run it from Turtle-OS' folder (`cd Turtle-OS`):
 
        ./run.sh                          # builds Vulpen and Turtle-OS, then opens Turtle-OS in a window
        ./run.sh --release                # the same, optimized
@@ -42,23 +42,21 @@ Turtle-OS is a [Vulpen](https://github.com/Vulpen-Studio/Vulpen-GPU) project. Vu
 Turtle-OS shows every PNG, JPEG, BMP, TGA or GIF in a folder named `images/`, at any depth inside its picture folder. Sort the pictures by topic, each topic's in an `images/` folder of its own:
 
     data/
-    ├── biology/
-    │   └── animals/
-    │       ├── mammals/
-    │       │   ├── fox/
-    │       │   │   ├── name.txt          the topic's name, which it does not show yet (todo.md)
-    │       │   │   └── images/
-    │       │   │       ├── fox-in-snow.jpg
-    │       │   │       └── jumping-fox.jpg
-    │       │   └── elephant/
-    │       │       └── images/
-    │       └── birds/
-    │           └── blue_tit/
-    │               └── images/
-    └── space/
-        └── planets/
-            └── mars/
-                └── images/
+    └── biology/
+        └── animals/
+            ├── birds/
+            │   └── blue_tit/
+            │       ├── name.txt          the topic's name, which it does not show yet (todo.md)
+            │       └── images/
+            │           ├── example-blue-tit-in-blossom.jpg
+            │           └── example-blue-tit-on-a-twig.jpg
+            └── mammals/
+                ├── elephant/
+                │   └── images/
+                └── fox/
+                    └── images/
+
+A clone comes with 59 animal topics and eight example pictures, of the fox, the elephant, the blue tit and the turtle, so the first run shows pictures. [`data/README.md`](data/README.md) says how to add an animal, and where each example comes from. Git keeps the pictures you add out of the repository.
 
 The picture folder is the `folder` param of the `slides` node, in [`turtle-os/view.vlp`](turtle-os/view.vlp):
 
@@ -119,7 +117,7 @@ The model, the view and the controller are separate nodes ([T02](docs/architectu
 
 ## What changed from the OpenGL ES version
 
-Turtle-OS was an OpenGL ES 2.0 program of its own, with C++17, GLFW and a Makefile, last at commit `dc22ee7` in this repository's history (`git checkout dc22ee7` shows it). On Vulpen it does the same, with these differences:
+Turtle-OS was an OpenGL ES 2.0 program of its own, with C++17, GLFW and a Makefile, last at commit `dc22ee7` in this repository's history (`git checkout dc22ee7` shows it). The repository has one branch, `main`, which holds Turtle-OS on Vulpen. On Vulpen it does the same as before, with these differences:
 
 - **It needs Vulkan.** Vulpen needs a GPU and driver with Vulkan 1.2, descriptor indexing and buffer device address. The Pinebook Pro the OpenGL ES version ran on has no Vulkan driver for its Mali-T860, so Turtle-OS no longer runs there.
 - **It opens in a window.** F11, or `fullscreen=yes`, fills the screen, as the OpenGL ES version always did.

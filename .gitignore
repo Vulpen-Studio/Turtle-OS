@@ -3,7 +3,8 @@
 **/.vulpen/*
 !**/.vulpen/graph.ini
 
-# The pictures are each person's own: data/'s own .gitignore keeps them out of git.
+# The pictures are each person's own: data/'s own .gitignore keeps them out of git, all
+# but the examples and each topic's name.txt.
 
 # The lead's own notes.
 instructions.txt

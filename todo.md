@@ -22,7 +22,6 @@ What Turtle-OS lacks, for a session told "continue Turtle-OS". Read the [README]
 
 ## Waiting on the lead
 
-- [ ] **`main` moves to the port.** `dev` holds Turtle-OS on Vulpen. `main` still holds the OpenGL ES version (`dc22ee7`) until the lead has run the port on their own machine and merges `dev`.
 - [ ] **What comes next:** a row of the table below.
 
 ## What Turtle-OS lacks
@@ -39,7 +38,7 @@ What Turtle-OS lacks, for a session told "continue Turtle-OS". Read the [README]
 
 ## Left on the old branches
 
-On 2026-11-24 the repository was cleaned up to `main` and `dev`. The other branches held OpenGL ES steps toward "a TouchDesigner light, shaders chained together", which Vulpen's graph now is. They are kept in `../Turtle-OS_backup_voor_branch_cleanup_2026-11-24.bundle`, beside the repository on the lead's machine, and one comes back as a branch with:
+On 2026-11-24 the repository was cleaned up to `main` and `dev`, and on 2026-11-28 to `main` alone, on GitHub too, when `main` moved to Turtle-OS on Vulpen. The other branches held OpenGL ES steps toward "a TouchDesigner light, shaders chained together", which Vulpen's graph now is. They are kept in `../Turtle-OS_backup_voor_branch_cleanup_2026-11-24.bundle`, beside the repository on the lead's machine, and one comes back as a branch with:
 
     git fetch ../Turtle-OS_backup_voor_branch_cleanup_2026-11-24.bundle refs/remotes/origin/<branch>:<branch>
 
