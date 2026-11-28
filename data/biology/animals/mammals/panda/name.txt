@@ -1,0 +1,4 @@
+EN	panda
+NL	panda
+SK	panda
+PT	panda

@@ -1,0 +1,4 @@
+EN	donkey
+NL	ezel
+SK	somár
+PT	burro

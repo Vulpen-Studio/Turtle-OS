@@ -1,0 +1,4 @@
+EN	swan
+NL	zwaan
+SK	labuť
+PT	cisne

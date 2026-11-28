@@ -1,0 +1,4 @@
+EN	hippopotamus
+NL	nijlpaard
+SK	hroch
+PT	hipopótamo

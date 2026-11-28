@@ -1,0 +1,4 @@
+EN	peacock
+NL	pauw
+SK	páv
+PT	pavão

@@ -1,0 +1,4 @@
+EN	rose ringed parkiet
+NL	rozenringparkiet
+SK	ružový krúžkovaný parkiet
+PT	parkiet com anéis de rosas

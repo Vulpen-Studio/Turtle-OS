@@ -1,0 +1,4 @@
+EN	fox
+NL	vos
+SK	líška
+PT	raposa

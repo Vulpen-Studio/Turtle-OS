@@ -1,0 +1,4 @@
+EN	raccoon
+NL	wasbeer
+SK	mýval
+PT	guaxinim

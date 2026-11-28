@@ -1,0 +1,4 @@
+EN	jelly fish
+NL	kwal
+SK	medúza
+PT	medusa

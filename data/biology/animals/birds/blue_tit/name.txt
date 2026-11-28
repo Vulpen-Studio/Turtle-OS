@@ -1,0 +1,4 @@
+EN	blue tit
+NL	pimpelmees
+SK	sýkorka modrastá
+PT	chapim-azul

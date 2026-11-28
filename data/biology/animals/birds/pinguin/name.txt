@@ -1,0 +1,4 @@
+EN	penguin
+NL	pinguin
+SK	tučniak
+PT	pinguim

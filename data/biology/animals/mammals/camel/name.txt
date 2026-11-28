@@ -1,0 +1,4 @@
+EN	camel
+NL	kameel
+SK	ťava
+PT	camelo

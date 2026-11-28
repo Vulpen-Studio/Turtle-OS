@@ -1,0 +1,4 @@
+EN	giraffe
+NL	giraffe
+SK	žirafa
+PT	girafa

@@ -1,0 +1,4 @@
+EN	possum
+NL	buidelrat
+SK	vačica
+PT	gambá

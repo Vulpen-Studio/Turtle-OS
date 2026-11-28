@@ -1,0 +1,4 @@
+EN	hedgehog
+NL	egel
+SK	ježko
+PT	ouriço

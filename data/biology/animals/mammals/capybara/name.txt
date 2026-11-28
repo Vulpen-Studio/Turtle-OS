@@ -1,0 +1,4 @@
+EN	capybara
+NL	capibara
+SK	kapybara
+PT	capybara

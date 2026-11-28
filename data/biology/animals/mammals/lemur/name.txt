@@ -1,0 +1,4 @@
+EN	ring tailed lemur
+NL	ringstaartmaki
+SK	lemur kata
+PT	lêmure de cauda anelada

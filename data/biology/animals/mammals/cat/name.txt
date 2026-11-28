@@ -1,0 +1,4 @@
+EN	cat
+NL	kat
+SK	mačka
+PT	gato

@@ -1,0 +1,4 @@
+EN	horse
+NL	paard
+SK	kôň
+PT	cavalo

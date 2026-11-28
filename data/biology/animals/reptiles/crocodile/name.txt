@@ -1,0 +1,4 @@
+EN	crocodile
+NL	krokodil
+SK	krokodíl
+PT	crocodilo

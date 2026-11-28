@@ -1,0 +1,4 @@
+EN	squirrel
+NL	eekhoorn
+SK	veverica
+PT	esquilo

@@ -1,0 +1,8 @@
+# Each person's own pictures stay out of git. Kept: this file, the README, every topic's
+# name.txt, and the example pictures, whose names start with example-.
+*
+!*/
+!/.gitignore
+!/README.md
+!name.txt
+!example-*

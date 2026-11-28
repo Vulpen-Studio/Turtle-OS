@@ -1,0 +1,4 @@
+EN	rat
+NL	rat
+SK	krysa
+PT	rato

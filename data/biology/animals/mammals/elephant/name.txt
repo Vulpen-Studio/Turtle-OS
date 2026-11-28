@@ -1,0 +1,4 @@
+EN	elephant
+NL	olifant
+SK	slon
+PT	elefante

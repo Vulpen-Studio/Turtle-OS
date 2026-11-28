@@ -1,0 +1,4 @@
+EN	turtle
+NL	schildpad
+SK	korytnačka
+PT	tartaruga

@@ -1,0 +1,4 @@
+EN	duck
+NL	eend
+SK	kačica
+PT	pato

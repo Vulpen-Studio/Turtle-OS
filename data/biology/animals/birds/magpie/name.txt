@@ -1,0 +1,4 @@
+EN	magpie
+NL	ekster
+SK	straka
+PT	pega

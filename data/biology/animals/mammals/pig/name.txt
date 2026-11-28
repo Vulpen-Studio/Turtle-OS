@@ -1,0 +1,4 @@
+EN	pig
+NL	varken
+SK	prasa
+PT	porco

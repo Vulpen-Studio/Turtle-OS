@@ -1,0 +1,4 @@
+EN	bear
+NL	beer
+SK	medveď
+PT	urso

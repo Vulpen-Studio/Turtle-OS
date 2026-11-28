@@ -1,0 +1,4 @@
+EN	buffalo
+NL	buffel
+SK	byvol
+PT	búfalo

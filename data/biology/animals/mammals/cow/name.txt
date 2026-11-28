@@ -1,0 +1,4 @@
+EN	cow
+NL	koe
+SK	krava
+PT	vaca

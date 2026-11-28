@@ -1,0 +1,4 @@
+EN	dog
+NL	hond
+SK	pes
+PT	cachorro

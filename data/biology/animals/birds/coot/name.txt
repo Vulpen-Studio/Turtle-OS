@@ -1,0 +1,4 @@
+EN	coot
+NL	meerkoet
+SK	lyska
+PT	galeirão

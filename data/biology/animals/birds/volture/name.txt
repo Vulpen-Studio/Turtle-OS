@@ -1,0 +1,4 @@
+EN	vulture
+NL	gier
+SK	otočiť
+PT	abutre

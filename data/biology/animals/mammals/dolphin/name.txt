@@ -1,0 +1,4 @@
+EN	dolphin
+NL	dolfijn
+SK	veľryba
+PT	baleia

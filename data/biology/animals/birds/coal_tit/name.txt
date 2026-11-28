@@ -1,0 +1,4 @@
+EN	coal tit
+NL	koolmees
+SK	sýkorka uhoľná
+PT	chapim-real

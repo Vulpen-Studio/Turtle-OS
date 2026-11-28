@@ -1,0 +1,4 @@
+EN	okapi
+NL	okapi
+SK	okapi
+PT	okapi

@@ -1,0 +1,4 @@
+EN	goat
+NL	geit
+SK	koza
+PT	cabra

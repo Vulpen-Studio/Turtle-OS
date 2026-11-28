@@ -1,0 +1,4 @@
+EN	lion
+NL	leeuw
+SK	lev
+PT	leão

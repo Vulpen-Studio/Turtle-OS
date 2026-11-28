@@ -1,0 +1,4 @@
+EN	toucan
+NL	toekan
+SK	tukan
+PT	tucano

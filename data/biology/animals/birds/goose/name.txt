@@ -1,0 +1,4 @@
+EN	goose
+NL	gans
+SK	hus
+PT	ganso

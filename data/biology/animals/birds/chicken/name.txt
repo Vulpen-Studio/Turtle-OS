@@ -1,0 +1,4 @@
+EN	chicken
+NL	kip
+SK	kurča
+PT	galinha

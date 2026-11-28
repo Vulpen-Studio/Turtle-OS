@@ -1,0 +1,4 @@
+EN	octopus
+NL	octopus
+SK	chobotnica
+PT	polvo

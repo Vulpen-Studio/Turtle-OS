@@ -1,0 +1,4 @@
+EN	tiger
+NL	tijger
+SK	tiger
+PT	tigre

@@ -1,0 +1,4 @@
+EN	wild boar
+NL	wild zwijn
+SK	diviak
+PT	javali

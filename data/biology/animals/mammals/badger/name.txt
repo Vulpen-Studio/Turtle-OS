@@ -1,0 +1,4 @@
+EN	badger
+NL	das
+SK	jazvec
+PT	texugo
