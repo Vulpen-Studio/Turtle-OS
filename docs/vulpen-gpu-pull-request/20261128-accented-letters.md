@@ -1,6 +1,15 @@
 # Accented letters in the library's font and text parts
 
-**Status:** proposed, 2026-11-28 (decision C a, the lead's word: English and Dutch captions now, Slovak and Portuguese when Vulpen draws their letters).
+**Status:** scheduled, not started. Vulpen's lead picked the whole request on 2026-11-28
+(decision TA b in Vulpen's decisions of that day), typing included, and left it for later.
+Turtle-OS shows English and Dutch captions meanwhile (decision C a).
+
+Two things the build must handle, found when it was judged:
+- The ide's editor and terminal draw through `Labels` too, so their caret, selection and
+  column counts move from bytes to letters along with it.
+- The atlas lays its glyphs out about square, not 16 to a row: 352 cells in 16 columns
+  outgrow 4096 px, the largest image every Vulkan device must take, above a height of
+  about 186.
 
 ## Why Turtle-OS needs it
 Turtle-OS writes each topic's name under its pictures, in the language its `language` param
