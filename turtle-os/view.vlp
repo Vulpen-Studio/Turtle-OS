@@ -11,12 +11,15 @@ version = 1
 
 # The pictures: every PNG, JPEG, BMP, TGA or GIF in a folder named images/ under folder,
 # at any depth. folder is absolute, as /home/you/Pictures/turtle, or counts from this
-# file's folder: ../data is the repository's data/, which git ignores, and ../../data a
-# data/ beside the repository. seed = random shuffles them anew each run, as Turtle-OS
-# did, and the log names the seed; a whole number shuffles them alike every run.
+# file's folder: ../data is the repository's data/, whose own pictures git ignores, and
+# ../../data a data/ beside the repository. seed = random shuffles them anew each run, as
+# Turtle-OS did, and the log names the seed; a whole number shuffles them alike every run.
+# language: the code of the name written under each picture, from its topic's name.txt,
+# EN or NL; SK and PT names wait for Vulpen's font to draw their letters.
 [node "slides"]
 param = folder=../data
 param = seed=random
+param = language=EN
 image = picture=R8G8B8A8_SRGB
 
 # Right and left turn the pictures. fullscreen = yes starts a run of its own filling the

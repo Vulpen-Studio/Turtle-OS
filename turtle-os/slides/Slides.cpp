@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <format>
+#include <map>
 #include <random>
 #include <stdexcept>
 #include <string>
@@ -28,6 +29,8 @@ constexpr std::array<std::string_view, 6> endings{
 constexpr std::string_view random_seed = "random";
 // Folders deeper than this are passed by, so a link that loops back ends the walk.
 constexpr int deepest = 32;
+// Beside a topic's images/ folder, its name: a line a language, its code, a tab, the name.
+constexpr std::string_view names_file = "name.txt";
 
 bool is_picture(std::string_view name) {
   const auto lower = [](char one, char other) {
@@ -88,13 +91,38 @@ std::uint32_t seed_of(std::string_view text) {
   return seed;
 }
 
+// A topic's name in a language, from its name.txt; empty when it has no such line or no
+// file, as a topic shows its pictures without a name.
+std::string name_in(VP::FilePort &files,
+                    const std::filesystem::path &topic,
+                    std::string_view language) {
+  std::string text;
+  try {
+    text = files.read((topic / names_file).string());
+  } catch (const std::runtime_error &) {
+    return {};
+  }
+  for (std::string_view rest = text; !rest.empty();) {
+    const std::size_t end = std::min(rest.find('\n'), rest.size());
+    std::string_view line = rest.substr(0, end);
+    rest.remove_prefix(std::min(end + 1, rest.size()));
+    if (line.ends_with('\r'))
+      line.remove_suffix(1);
+    const std::size_t tab = line.find('\t');
+    if (tab != std::string_view::npos && line.substr(0, tab) == language)
+      return std::string(line.substr(tab + 1));
+  }
+  return {};
+}
+
 // The slideshow's model: the pictures under its folder param's folder, which counts from
 // the view's folder (RP02), in the order its seed shuffles them, and the one shown, which
 // its next and previous commands turn, as the right and left keys send them. It decodes
 // the picture shown into its picture itself, and hands the screen draw the frame it came,
-// which zooms it from then. So no line carries a picture's path, as a picture part's file
-// param would: a `slides next` a person types rewrites no manifest, and a path with
-// blanks, which no line's word holds, shows too.
+// which zooms it from then, with its topic's name in the language param's. So no line
+// carries a picture's path, as a picture part's file param would: a `slides next` a person
+// types rewrites no manifest, and a path with blanks, which no line's word holds, shows
+// too.
 class Slides final : public VP::Operator {
   void bind(VP::Bind &node) override {
     _picture = node.texture<glm::u8vec4>("picture");
@@ -114,6 +142,11 @@ class Slides final : public VP::Operator {
       _seed_param = seed;
       _listed = false;
     }
+    // Another language names the pictures anew, and shows the one shown still.
+    if (std::string language = node.param<std::string>("language"); language != _language) {
+      _language = std::move(language);
+      _named = false;
+    }
     const std::string name = node.name();
     const std::string own = name.substr(name.rfind('.') + 1);
     _next = node.command(std::format("{} next", own),
@@ -127,6 +160,8 @@ class Slides final : public VP::Operator {
   void cook(VP::Cook &frame) override {
     if (!_listed)
       list(frame.files());
+    if (!_named)
+      read_names(frame);
     if (std::exchange(_unsaid, false))
       say(frame);
     if (std::exchange(_turned, false) && !_pictures.empty())
@@ -154,9 +189,37 @@ class Slides final : public VP::Operator {
     _unsaid = true;
     _turned = true;
     _at = 0;
+    _named = false;
     _pictures.clear();
     find(files, _folder, 0, _pictures);
     shuffle(_pictures, _seed);
+  }
+
+  // Each picture's topic's name, from the name.txt beside its images/ folder, read once a
+  // topic; the log counts the topics with none in the language, which show no name.
+  void read_names(VP::Cook &frame) {
+    _named = true;
+    std::map<std::filesystem::path, std::string> topics;
+    std::size_t nameless = 0;
+    _names.clear();
+    for (const std::string &picture : _pictures) {
+      const auto [at, first] =
+          topics.try_emplace(std::filesystem::path(picture).parent_path().parent_path());
+      if (first) {
+        at->second = name_in(frame.files(), at->first, _language);
+        nameless += at->second.empty() ? 1 : 0;
+      }
+      _names.push_back(at->second);
+    }
+    if (nameless != 0)
+      frame.log(VP::Level::warn,
+                std::format("{} of {} topics have no {} name in their {}",
+                            nameless,
+                            topics.size(),
+                            _language,
+                            names_file));
+    if (!_pictures.empty())
+      _shown->name = _names[_at];
   }
 
   void say(VP::Cook &frame) const {
@@ -183,6 +246,7 @@ class Slides final : public VP::Operator {
       const Pixels pixels = decoded(frame.files().read(file), file);
       frame.upload(_picture, pixels.rgba, pixels.size);
       _shown->since = frame.seconds();
+      _shown->name = _names[_at];
     } catch (const std::runtime_error &failure) {
       frame.log(VP::Level::error, failure.what());
     }
@@ -195,9 +259,12 @@ class Slides final : public VP::Operator {
   std::filesystem::path _folder;      // the folder param's, absolute
   std::string _seed_param;            // as the seed param gives it
   std::uint32_t _seed = 0;            // what shuffles them: the number, or random's draw
+  std::string _language;              // the code of the names' language, as EN
   std::vector<std::string> _pictures; // absolute, in the order shown
+  std::vector<std::string> _names;    // each picture's topic's, in the same order
   std::size_t _at = 0;                // the one shown
   bool _listed = false;               // since the folder or the seed last changed
+  bool _named = false;                // since listed, or the language last changed
   bool _unsaid = false;               // listed, and the log not yet told what it found
   bool _turned = false;               // listed or turned since the last cook
 };
