@@ -1,10 +1,12 @@
 # Turtle-OS on Vulpen: a slideshow for children to learn by, its pictures sorted by topic
 # into folders, as data/biology/animals/mammals/fox/images/. slides finds every picture
 # in a folder named images/ under its folder, shuffles them and shows one; screen draws
-# it over the window, zoomed out from close up each time another comes; controls turns
-# them on the right and left keys. Run ./run.sh at the repository's top, beside a Vulpen
-# checkout. In a run of its own, escape quits and f11 fills the screen. `slides next` and
-# `slides previous` turn them from a terminal or a script, as the keys do.
+# it over the window, zoomed out from close up each time another comes, and caption
+# writes its topic's name under it; controls turns them on the right and left keys, or a
+# press on the window's right or left half. Run ./run.sh at the repository's top, beside
+# a Vulpen checkout. In a run of its own, escape held quits and f11 fills the screen.
+# `slides next` and `slides previous` turn them from a terminal or a script, as the keys
+# do, and `caption reveal` writes a name kept back, as space and enter do.
 
 [manifest]
 version = 1
@@ -22,11 +24,16 @@ param = seed=random
 param = language=EN
 image = picture=R8G8B8A8_SRGB
 
-# Right and left turn the pictures. fullscreen = yes starts a run of its own filling the
-# screen with the pointer hidden, as Turtle-OS ran; f11 turns that on and off. Off at
-# first, as filling the screen once took a laptop's whole desktop down (todo.md).
+# Right and left turn the pictures, and so does a click or a tap on the window's right
+# or left half. Space and enter write a name the caption keeps back. A letter typed is
+# the one to practise, a to z; typed again, none is. fullscreen = yes starts a run of its
+# own filling the screen with the pointer hidden, as Turtle-OS ran; f11 turns that on and
+# off. Off at first, as filling the screen once took a laptop's whole desktop down
+# (todo.md). hold_to_quit: the seconds escape is held to quit, so a child pressing keys
+# does not end the run; 0 quits at a press.
 [node "controls"]
 param = fullscreen=no
+param = hold_to_quit=2
 
 # The picture over the window, stretched to it as Turtle-OS drew it: a quad's six
 # vertices. Each picture starts zoom_from times the window's size and shrinks toward
@@ -40,9 +47,15 @@ param        = zoom_half_life=0.57
 
 # The name under the picture: caption writes the topic's name slides shows, centered on a
 # band across the window's bottom, for rects and glyphs to draw. text_height: the letters'
-# line, as a share of the window's height.
+# line, as a share of the window's height. reveal: when the name shows, for a child to
+# say the word before reading it: now; a number of seconds after the picture comes; or
+# press, once space or enter is pressed. Until then the band shows empty. letter: the
+# letter to practise, a to z, colored highlight (palette/theme.ini) wherever a name
+# holds it, small or capital; none for no letter. Typing a letter sets it too.
 [node "caption"]
 param = text_height=0.1
+param = reveal=now
+param = letter=none
 
 # The caption's letters, its colors and its band: Vulpen's font, palette, rects and glyphs
 # parts, dropped in, rects and glyphs last so they draw over the picture. face: Andika, a
