@@ -18,7 +18,8 @@
   <a href="#point-it-to-your-pictures">Your pictures</a> ·
   <a href="#use-it">Use it</a> ·
   <a href="#settings">Settings</a> ·
-  <a href="#how-it-is-built">How it is built</a>
+  <a href="#how-it-is-built">How it is built</a> ·
+  <a href="#license">License</a>
 </p>
 
 ## What a child gets
@@ -156,7 +157,7 @@ The model, the view and the controller are separate nodes ([T02](docs/architectu
 
 `font`, `palette`, `rects` and `glyphs` are Vulpen's library parts, dropped in by `recipe drop`: copies of their own, which Turtle-OS may change ([V03](docs/architecture/principles.md#core)). `font` bakes Andika, under the SIL Open Font License ([`Andika-OFL.txt`](turtle-os/font/Andika-OFL.txt)), where Vulpen's bakes Roboto Mono, and `palette`'s theme makes the band see-through.
 
-`turtle-os/shared/Picture.h` is a copy of Vulpen's own, which decodes a picture with stb_image, and keeps Vulpen's license, the Mozilla Public License 2.0.
+`turtle-os/shared/Picture.h` is a copy of Vulpen's own, which decodes a picture with stb_image, the library Vulpen carries in its `src/external-libraries/`.
 
 ## What changed from the OpenGL ES version
 
@@ -170,3 +171,11 @@ Turtle-OS was an OpenGL ES 2.0 program of its own, with C++17, GLFW and a Makefi
 - **Escape** is held two seconds to quit a run of its own, so a child pressing keys does not end it; `hold_to_quit=0` quits at a press, as before. Inside the ide, it is the ide's.
 - **The name under the picture.** Each topic's `name.txt` is written under its pictures, in the language `language` names. The OpenGL ES version never showed it.
 - **What a child does.** A click or a tap turns the pictures too, the word can wait for a guess (`reveal`), and a letter typed lights up in every name (`letter`). The OpenGL ES version had the arrow keys alone.
+
+## License
+
+*"Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven."* Matthew 5:16
+
+Copyright 2025-2026 Vulpen Studio, to the glory of Jesus Christ our Lord.
+
+Turtle-OS is licensed under the [Apache License 2.0](LICENSE): use it in any project, open or closed source, changed or not. Whoever passes Turtle-OS on gives its license and its [NOTICE](NOTICE) with it, and marks the files they changed. What it holds of others keeps its own license: the typefaces Andika and Roboto Mono, the SIL Open Font License 1.1 ([`Andika-OFL.txt`](turtle-os/font/Andika-OFL.txt), [`OFL.txt`](turtle-os/font/OFL.txt)), and the example pictures, CC0 1.0 ([their authors](data/README.md#the-example-pictures)). Vulpen, which builds and runs it, is under the Apache License 2.0 too, and the libraries it carries keep theirs.
