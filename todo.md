@@ -5,6 +5,7 @@ What Turtle-OS lacks, for a session told "continue Turtle-OS". Read the [README]
 ## Before any step
 
 - Vulpen runs from `../Vulpen-GPU` on its `dev` branch, and nothing in it changes from here (T05).
+- People run Turtle-OS on the Vulpen release the README's Run and `run.sh` name, v0.3.0. A step that needs what only a later Vulpen holds moves both to that release, once there is one, and is checked on it.
 - Build the view on Vulpen's current `dev` before landing: dev's gates run on Turtle-OS' code too, as its comment rule (15 lines at most), and a comment in the code cites only Vulpen's own IDs.
 - Check it headless, as Vulpen's `AGENTS.md` describes, with no display, so no window opens on the person's screen:
   - **What it draws:** Vulpen's cli hosts the view and its snapshot part saves the view's window. With `--fps 60` the frames come at the run's rate, so a picture taken a few frames after `turtle-os: slides next` shows the zoom from close up.

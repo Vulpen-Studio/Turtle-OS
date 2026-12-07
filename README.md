@@ -46,16 +46,18 @@ Turtle-OS is a [Vulpen](https://github.com/Vulpen-Studio/Vulpen-GPU) project. Vu
 
 ## Run
 
-1. Install what Vulpen needs, as [its prerequisites](https://github.com/Vulpen-Studio/Vulpen-GPU#prerequisites) list: above all a GPU and driver with Vulkan 1.1 or newer, descriptor indexing and buffer device address.
-2. Clone Turtle-OS, and Vulpen-GPU beside it on Vulpen's `dev` branch, which Turtle-OS is built and checked on:
+1. Install what Vulpen needs, as [its prerequisites](https://github.com/Vulpen-Studio/Vulpen-GPU/tree/v0.3.0#prerequisites) list: above all a GPU and driver with Vulkan 1.1 or newer, descriptor indexing and buffer device address.
+2. Clone Turtle-OS, and Vulpen-GPU beside it at Vulpen's release v0.3.0, which Turtle-OS is built and checked on:
 
        git clone https://github.com/Vulpen-Studio/Turtle-OS.git
-       git clone -b dev https://github.com/Vulpen-Studio/Vulpen-GPU.git
+       git clone -b v0.3.0 https://github.com/Vulpen-Studio/Vulpen-GPU.git
 
    so the two sit side by side:
 
        ├── Turtle-OS/
        └── Vulpen-GPU/
+
+   A Vulpen-GPU cloned before, as on its `dev` branch, moves to the release with `git -C Vulpen-GPU fetch --tags` and `git -C Vulpen-GPU checkout v0.3.0`.
 
 3. Run it from Turtle-OS' folder (`cd Turtle-OS`):
 

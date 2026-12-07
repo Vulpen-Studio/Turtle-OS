@@ -12,9 +12,9 @@ if [[ ! -x $vulpen/run.sh ]]; then
   looked=${VULPEN:-../Vulpen-GPU or ../Vulpen}
   cat >&2 <<EOF
 Turtle-OS needs Vulpen-GPU, and there is none at $looked. Clone it beside
-this repository, on its dev branch:
+this repository, at the release Turtle-OS is checked on:
 
-  git clone -b dev https://github.com/Vulpen-Studio/Vulpen-GPU.git "${here%/*}/Vulpen-GPU"
+  git clone -b v0.3.0 https://github.com/Vulpen-Studio/Vulpen-GPU.git "${here%/*}/Vulpen-GPU"
 
 or set VULPEN to where it is: VULPEN=~/src/Vulpen-GPU ./run.sh
 EOF
