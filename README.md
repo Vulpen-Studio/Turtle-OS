@@ -61,7 +61,7 @@ Turtle-OS is a [Vulpen](https://github.com/Vulpen-Studio/Vulpen-GPU) project. Vu
 
 3. Run it from Turtle-OS' folder (`cd Turtle-OS`):
 
-       ./run.sh                          # builds Vulpen and Turtle-OS, then opens Turtle-OS in a window
+       ./run.sh                          # builds Vulpen and Turtle-OS, then opens Turtle-OS, filling the screen
        ./run.sh --release                # the same, optimized
        ./run.sh --ide                    # inside Vulpen's ide, with its editor, graph and terminal
        VULPEN=~/src/Vulpen-GPU ./run.sh  # with Vulpen elsewhere
@@ -123,7 +123,7 @@ A line's words hold no blanks, so a folder whose path has one, as `My Pictures`,
 | The picture before | ← (left arrow), or a click or tap on the window's left half |
 | Show the word, when it waits | space or enter |
 | Practise a letter | type it, a to z; it turns orange in every name, small or capital. The same letter again turns it off, and another letter takes its place |
-| Fill the screen with the pointer hidden, and back | F11 |
+| Fill the screen, and back | F11 |
 | Quit | hold Escape for two seconds, or the window's close button |
 
 Inside the ide, Escape and F11 stay the ide's: Escape leaves its perform mode. Every press is a command, so the ide's terminal or a script can do the same: `turtle-os: slides next`, `turtle-os: slides previous`, `turtle-os: caption reveal`, `turtle-os: param set caption letter e`.
@@ -136,13 +136,13 @@ Each is a param in [`turtle-os/view.vlp`](turtle-os/view.vlp), with a comment th
 |---|---|---|
 | `caption` | `reveal` | when the word shows: `now`, the default; a number of seconds after the picture comes, as `reveal=3`; or `press`, once space or enter is pressed. Until then the band shows empty, so the child knows a word is coming |
 | `caption` | `letter` | the letter to practise, `a` to `z`, colored wherever a name holds it; `none`, the default, for none. Typing a letter sets it too |
-| `caption` | `text_height` | the name's letters' height, line and all, as a share of the window's height (0.1) |
+| `caption` | `text_height` | the name's letters' height, line and all, as a share of the window's height (0.16); the band they sit on is seven eighths of it |
 | `slides` | `language` | the language of the name written under each picture, by its code in the topics' `name.txt`: `EN`, the default, or `NL` (every Dutch name but pinguïn). `SK` and `PT` names show once Vulpen's font draws their letters ([request](docs/vulpen-gpu-pull-request/20261128-accented-letters.md)); until then a name it cannot draw shows no band, and the log names it |
 | `slides` | `seed` | `random` shuffles the pictures anew each run, and the log names the seed it drew; a whole number, as `seed=7`, shows them in the same order every run |
 | `controls` | `hold_to_quit` | the seconds Escape is held to quit a run of its own (2); `0` quits at a press, as the OpenGL ES Turtle-OS did |
-| `controls` | `fullscreen` | `yes` starts filling the screen with the pointer hidden, as the OpenGL ES Turtle-OS always started; `no`, the default, starts in a window ([why](todo.md#what-turtle-os-lacks)) |
-| `screen` | `zoom_from`, `zoom_to`, `zoom_half_life` | each picture starts `zoom_from` times the window's size (7.5), and shrinks toward `zoom_to` (1.05, its edges just past the window's), half the way left every `zoom_half_life` seconds (0.57) |
-| `font` | `face`, `height` | the typeface, [Andika](https://software.sil.org/andika/), made for children learning to read, and the pixels its letters are drawn at before they are scaled to the window (160) |
+| `controls` | `fullscreen` | `yes`, the default, starts filling the screen, as the OpenGL ES Turtle-OS always started, the pointer left free so a click or a tap turns by where it lands; `no` starts in a window, should filling the screen take the desktop down ([why](todo.md#what-turtle-os-lacks)) |
+| `screen` | `zoom_from`, `zoom_to`, `zoom_half_life` | each picture starts `zoom_from` times the window's size (7.5), and shrinks toward `zoom_to` (1.05, its edges just past the window's), half the way left every `zoom_half_life` seconds (1.2, about half as fast as the OpenGL ES Turtle-OS) |
+| `font` | `face`, `height` | the typeface, [Andika](https://software.sil.org/andika/), made for children learning to read, and the pixels its letters are drawn at before they are scaled to the window (240, sharp on a screen up to 1500 pixels high) |
 
 The colors are in [`turtle-os/palette/theme.ini`](turtle-os/palette/theme.ini), as red, green and blue: `panel`, the band, with an alpha that makes it see-through; `text`, the letters; and `highlight`, the letter practised.
 
@@ -163,13 +163,14 @@ The model, the view and the controller are separate nodes ([T02](docs/architectu
 
 ## What changed from the OpenGL ES version
 
-Turtle-OS was an OpenGL ES 2.0 program of its own, with C++17, GLFW and a Makefile, last at commit `dc22ee7` in this repository's history (`git checkout dc22ee7` shows it). The repository has one branch, `main`, which holds Turtle-OS on Vulpen. On Vulpen it does the same as before, with these differences:
+Turtle-OS was an OpenGL ES 2.0 program of its own, with C++17, GLFW and a Makefile, last at commit `dc22ee7` in this repository's history (`git checkout dc22ee7` shows it). `main` holds Turtle-OS on Vulpen, and `dev` its next steps. On Vulpen it does the same as before, with these differences:
 
 - **It needs Vulkan.** Vulpen needs a GPU and driver with Vulkan 1.1 or newer, descriptor indexing and buffer device address. The Pinebook Pro the OpenGL ES version ran on has no Vulkan driver for its Mali-T860, so Turtle-OS no longer runs there.
-- **It opens in a window.** F11, or `fullscreen=yes`, fills the screen, as the OpenGL ES version always did.
+- **It fills the screen, and F11 gives the window back.** `fullscreen=no` starts it in a window. The pointer stays visible, so a click or a tap turns by where it lands.
+- **Pictures keep their shape.** The OpenGL ES version stretched each picture to the window. This one covers the window with it at its own shape, its spare width or height cut evenly at both ends, so nothing is squeezed and no border shows.
 - **Where it looks.** The OpenGL ES version looked in `data/` under the folder it was started from. This one counts a relative folder from `view.vlp`'s folder, so it finds the same pictures wherever it is started from, and `folder` points anywhere.
 - **What it shows.** PNG, JPEG, BMP, TGA and GIF: what it decodes. The OpenGL ES version also listed WebP files, which it never decoded, and showed 1000 pictures at most; this one shows them all.
-- **The zoom** eases by the second, where the OpenGL ES version eased by the frame, so it looks the same on a fast screen and a slow one; its numbers are the OpenGL ES version's at 60 frames a second.
+- **The zoom** eases by the second, where the OpenGL ES version eased by the frame, so it looks the same on a fast screen and a slow one; it starts and ends where the OpenGL ES version's did at 60 frames a second, but slower, taking about twice as long.
 - **Escape** is held two seconds to quit a run of its own, so a child pressing keys does not end it; `hold_to_quit=0` quits at a press, as before. Inside the ide, it is the ide's.
 - **The name under the picture.** Each topic's `name.txt` is written under its pictures, in the language `language` names. The OpenGL ES version never showed it.
 - **What a child does.** A click or a tap turns the pictures too, the word can wait for a guess (`reveal`), and a letter typed lights up in every name (`letter`). The OpenGL ES version had the arrow keys alone.

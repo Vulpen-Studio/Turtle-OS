@@ -2,8 +2,8 @@
 
 layout(location = 0) out vec2 uv;
 
-// The picture stretched over the window, whatever its shape, as Turtle-OS drew it, then
-// zoomed about the window's middle: past 1 its edges lie beyond the window's.
+// The window's quad, zoomed about its middle: past 1 its edges lie beyond the window's.
+// Screen.frag keeps the picture's shape inside it.
 void main() {
   const vec2 corner = quad_corner(gl_VertexIndex);
   uv = corner;

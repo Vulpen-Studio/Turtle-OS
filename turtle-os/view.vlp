@@ -27,45 +27,50 @@ image = picture=R8G8B8A8_SRGB
 # Right and left turn the pictures, and so does a click or a tap on the window's right
 # or left half. Space and enter write a name the caption keeps back. A letter typed is
 # the one to practise, a to z; typed again, none is. fullscreen = yes starts a run of its
-# own filling the screen with the pointer hidden, as Turtle-OS ran; f11 turns that on and
-# off. Off at first, as filling the screen once took a laptop's whole desktop down
-# (todo.md). hold_to_quit: the seconds escape is held to quit, so a child pressing keys
-# does not end the run; 0 quits at a press.
+# own filling the screen, as Turtle-OS ran, its pointer free so a press turns by where
+# it lands; f11 turns that on and off. no starts it in a window, should filling the
+# screen take a desktop down, as it once did on a laptop (todo.md). hold_to_quit: the
+# seconds escape is held to quit, so a child pressing keys does not end the run; 0 quits
+# at a press.
 [node "controls"]
-param = fullscreen=no
+param = fullscreen=yes
 param = hold_to_quit=2
 
-# The picture over the window, stretched to it as Turtle-OS drew it: a quad's six
-# vertices. Each picture starts zoom_from times the window's size and shrinks toward
-# zoom_to, half the way left every zoom_half_life seconds, as Turtle-OS eased it at 60
-# frames a second: from 7.5 to 1.05, its edges just past the window's.
+# The picture over the window at its own shape, covering it: the side it has to spare is
+# cut evenly at both ends, so it neither stretches, as Turtle-OS drew it, nor leaves a
+# border. A quad's six vertices. Each picture starts zoom_from times the window's size
+# and shrinks toward zoom_to, half the way left every zoom_half_life seconds: from 7.5
+# to 1.05, its edges just past the window's, about half as fast as Turtle-OS eased it,
+# whose half life at 60 frames a second was 0.57 seconds.
 [node "screen"]
 vertex_count = 6
 param        = zoom_from=7.5
 param        = zoom_to=1.05
-param        = zoom_half_life=0.57
+param        = zoom_half_life=1.2
 
 # The name under the picture: caption writes the topic's name slides shows, centered on a
 # band across the window's bottom, for rects and glyphs to draw. text_height: the letters'
-# line, as a share of the window's height. reveal: when the name shows, for a child to
+# line, as a share of the window's height; the band is seven eighths of it, as the line
+# keeps room above the letters for accents. reveal: when the name shows, for a child to
 # say the word before reading it: now; a number of seconds after the picture comes; or
 # press, once space or enter is pressed. Until then the band shows empty. letter: the
 # letter to practise, a to z, colored highlight (palette/theme.ini) wherever a name
 # holds it, small or capital; none for no letter. Typing a letter sets it too.
 [node "caption"]
-param = text_height=0.1
+param = text_height=0.16
 param = reveal=now
 param = letter=none
 
 # The caption's letters, its colors and its band: Vulpen's font, palette, rects and glyphs
 # parts, dropped in, rects and glyphs last so they draw over the picture. face: Andika, a
 # font made for children learning to read (SIL Open Font License, font/Andika-OFL.txt),
-# its letters drawn height pixels tall and scaled to the window. palette/theme.ini makes
+# its letters drawn height pixels tall and scaled to the window, tall enough to stay
+# sharp on a screen up to 1500 pixels high at text_height 0.16. palette/theme.ini makes
 # the band, panel, half see-through and the letters, text, white.
 [node "font"]
 recipe = font@aa93e5e0
 param  = face=Andika-Regular.ttf
-param  = height=160
+param  = height=240
 image  = atlas=R8_UNORM
 
 [node "palette"]

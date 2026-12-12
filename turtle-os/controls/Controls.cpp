@@ -43,10 +43,11 @@ char letter_of(std::string_view text) {
 // or taps; space and enter write the name caption keeps back. A letter typed is the one
 // to practise, which caption colors; the same again, none. In a run of its own, escape
 // held hold_to_quit seconds quits, so a child at the keys ends no run, and f11 fills the
-// screen and hides the pointer, or gives the window back, as its fullscreen param starts
-// it. Hosted, as in the ide, those two are the host's: escape leaves its perform mode,
-// and the window is the host's. A key held down comes again as pressed, which it passes
-// by, as Turtle-OS turned once a press.
+// screen, or gives the window back, as its fullscreen param starts it. The pointer stays
+// free there, as a locked one moves without end and a press would turn by where its
+// moves left it, not where it lands. Hosted, as in the ide, those two are the host's:
+// escape leaves its perform mode, and the window is the host's. A key held down comes
+// again as pressed, which it passes by, as Turtle-OS turned once a press.
 class Controls final : public VP::Operator {
   void bind(VP::Bind &node) override {
     const std::string view = node.view_name();
@@ -132,7 +133,6 @@ class Controls final : public VP::Operator {
   void fill(VP::Cook &frame, bool on) {
     _filled = on;
     frame.commands().send(on ? "window fullscreen on" : "window fullscreen off");
-    frame.commands().send(on ? "window pointer lock" : "window pointer free");
   }
 
   std::string _address; // the view a line addresses, as `<name>: `; none alone

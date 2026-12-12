@@ -22,8 +22,14 @@ namespace {
 
 // A name's letters past this many are not written.
 constexpr std::uint32_t letter_room = 64;
-// The band's height, in the letters' cell's: room above and below them.
-constexpr float band_per_cell = 1.4f;
+// The band's height, in the letters' cell's. Under 1, as Andika's cell keeps room above
+// its letters for accents, which the band need not hold.
+constexpr float band_per_cell = 0.875f;
+// Where the middle of Andika's letters lies in its cell, from the top, as a share of its
+// height: halfway from the top of l and h to the foot of p and g, read from the font's
+// outlines. The band centers it, not the cell, whose room for accents would set the
+// letters low.
+constexpr float ink_middle = 0.586f;
 // The letter param's word for no letter to practise.
 constexpr std::string_view no_letter = "none";
 
@@ -148,7 +154,7 @@ class Caption final : public VP::Operator {
       x += static_cast<float>(_font->advance[code - VP_VIEW::first_printable]);
     }
     const glm::vec2 offset(std::round((window.x - x * scale) / 2.0f),
-                           std::round(top + (band - cell.y * scale) / 2.0f));
+                           std::round(top + band / 2.0f - cell.y * scale * ink_middle));
     const VP_VIEW::Label name{.offset = glm::ivec2(offset),
                               .extent = glm::uvec2(window.x - offset.x, cell.y * scale),
                               .role = VP_VIEW::role("text"),
