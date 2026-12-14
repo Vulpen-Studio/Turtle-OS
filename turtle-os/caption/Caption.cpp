@@ -74,6 +74,8 @@ char letter_of(const std::string &letter) {
 // and the log names it once. Its reveal param keeps the letters back a while, or until
 // caption reveal, with the band shown empty, so a child names the picture before reading
 // it; the letter param's letter is colored highlight wherever the name holds it.
+// capitals = yes writes every letter as a capital; no, or no capitals param, writes the
+// name as its name.txt spells it.
 class Caption final : public VP::Operator {
   void bind(VP::Bind &node) override {
     _shown = &node.input<VP_VIEW::Shown>("shown");
@@ -87,6 +89,12 @@ class Caption final : public VP::Operator {
           std::format("text_height = {} is no share of the window above 0", _height));
     _reveal_after = seconds_of(node.param<std::string>("reveal"));
     _letter = letter_of(node.param<std::string>("letter"));
+    const std::string capitals =
+        node.sets("capitals") ? node.param<std::string>("capitals") : "no";
+    if (capitals != "yes" && capitals != "no")
+      throw std::runtime_error(
+          std::format("capitals = {} is neither yes nor no", capitals));
+    _capitals = capitals == "yes";
     const std::string name = node.name();
     _reveal = node.command(std::format("{} reveal", name.substr(name.rfind('.') + 1)),
                            "writes the name under the picture shown, which the reveal "
@@ -149,7 +157,8 @@ class Caption final : public VP::Operator {
     float x = 0.0f;                   // along the name, in the atlas's pixels
     for (const char letter : letters) {
       const std::uint32_t label = practised(letter) ? 1 : 0;
-      const auto code = static_cast<std::uint32_t>(letter);
+      const auto code = static_cast<std::uint32_t>(
+          _capitals ? std::toupper(static_cast<unsigned char>(letter)) : letter);
       characters[at[label]++] = {.code = code, .label = label, .x = x};
       x += static_cast<float>(_font->advance[code - VP_VIEW::first_printable]);
     }
@@ -178,6 +187,7 @@ class Caption final : public VP::Operator {
   float _height = 0.0f;       // the letters' cell, as a share of the window's height
   double _reveal_after = 0.0; // seconds after a picture comes until its name shows
   char _letter = '\0';        // the one to practise, lowered; 0 for none
+  bool _capitals = false;     // every letter written as a capital
   bool _asked = false;        // caption reveal ran since the last cook
   // When the picture caption reveal showed came; NaN, equal to none, until it runs.
   double _revealed = std::numeric_limits<double>::quiet_NaN();
